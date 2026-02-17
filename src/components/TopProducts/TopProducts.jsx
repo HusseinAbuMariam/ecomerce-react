@@ -10,7 +10,7 @@ const productData = [
     { id: 3, img: imge12, title: "Women Shirt", description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur a ea ipsa fuga expedita..." },
 ];
 
-const TopProducts = () => {
+const TopProducts = ({ handleOrderPopup }) => {
   return (
     <div className='bg-gray-50 py-16'>
       <div className='container mx-auto px-4'>
@@ -54,7 +54,7 @@ const TopProducts = () => {
                 </p>
 
                 {/* Button */}
-                <button className="w-full py-2 px-4 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold shadow-md transition-all duration-300">
+                <button onClick={handleOrderPopup} className="w-full py-2 px-4 rounded-lg bg-blue-700 hover:bg-blue-800 text-white font-semibold shadow-md transition-all duration-300">
                   Order Now
                 </button>
               </div>

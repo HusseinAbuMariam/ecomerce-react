@@ -9,7 +9,12 @@ import { Banner } from './components/Banner/Banner'
 import Subscribe from './components/Subscribe/Subscribe'
 import Testimonials from './components/Testimonials/Testimonials'
 import Footer from './components/Footer/Footer'
+import Popuo from './components/Popuo/Popuo'
 const App = () => {
+const [orderPopup, setOrderPopup] = React.useState(false);
+const handleOrderPopup = () => {
+  setOrderPopup(!orderPopup);
+}  
 React.useEffect(()=>{
   AOS.init({
     offset:100,
@@ -21,15 +26,16 @@ React.useEffect(()=>{
 },[])
   return (
     <div>
-      <Navbar/>
-      <Hero/>
+      <Navbar handleOrderPopup={handleOrderPopup}/>
+      <Hero handleOrderPopup={handleOrderPopup}/>
       <Products/>
-      <TopProducts/>
+      <TopProducts handleOrderPopup={handleOrderPopup}/>
       <Banner/>
       <Subscribe/>
       <Products/>
       <Testimonials/>
      <Footer/>  
+     <Popuo orderPopup={orderPopup} setOrderPopup={setOrderPopup}/>
     </div>
   )
 }

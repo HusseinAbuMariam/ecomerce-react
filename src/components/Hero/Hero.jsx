@@ -23,7 +23,7 @@ const imageList = [
     }
 ];
 
-const Hero = () => {
+const Hero = ({ handleOrderPopup }) => {
     var settings = {
         dots: false,
         arrows:false,
@@ -60,7 +60,7 @@ const Hero = () => {
         </p>
 
         <div data-aos="zoom-out" data-aos-delay="300" data-aos-duration="500">
-          <button className="bg-gradient-to-r from-slate-700 to-gray-900 text-white px-6 py-3 rounded-lg hover:from-slate-800 hover:to-black transition-all duration-300 shadow-md">
+          <button onClick={handleOrderPopup} className="bg-gradient-to-r from-slate-700 to-gray-900 text-white px-6 py-3 rounded-lg hover:from-slate-800 hover:to-black transition-all duration-300 shadow-md">
             Order Now
           </button>
         </div>

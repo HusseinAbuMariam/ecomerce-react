@@ -42,7 +42,7 @@ const DropdownLinks = [
         link: "/#"  
     },
 ];
-const Navbar = () => {
+const Navbar = ({handleOrderPopup}) => {
   return (
     <div className='shadow-md bg-white dark:bg-gray-900 dark:text-white duration-200 relative z-40 '>
          {/* upper Navbar    */}
@@ -63,7 +63,7 @@ const Navbar = () => {
                     </div>
                 {/* order button */}
                 <div>
-                    <button onClick={() => alert("Ordering not available yet!")} className='bg-gradient-to-r from-primary to-secondary transition-all duration-200 text-white px-4 py-1 rounded-full flex items-center gap-3 group'> 
+                    <button onClick={handleOrderPopup} className='bg-gradient-to-r from-primary to-secondary transition-all duration-200 text-white px-4 py-1 rounded-full flex items-center gap-3 group'> 
                         <span className='group-hover:block hidden transition-all duration-200'>Order</span>
                         <FaCartShopping className='text-xl text-white drop-shadow-sm cursor-pointer'/>
                     </button>
@@ -77,7 +77,7 @@ const Navbar = () => {
             </div>
         </div>
         {/* lower Navbar   */}
-        <div className='bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300  '>
+        <div data-aos="zoom-in" className='bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300  '>
             <ul className='sm:flex hidden justify-center items-center gap-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 '>
                 {
                     Menu.map((data) => (
